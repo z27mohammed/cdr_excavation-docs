@@ -1,0 +1,78 @@
+# Excavation: FiveM archaeology and digging job for Qbox, QBCore and ESX
+
+> **This is the documentation of Excavation 1.1.3, a paid script. The script itself is not in this repository.**
+
+**[▶ Dig and restore a find in your browser](https://z27mohammed.github.io/cedar-demos/excavation/)**, nothing to install, no account.
+
+[![Digging, restoring and the catalogue of Excavation](media/demo.gif)](https://z27mohammed.github.io/cedar-demos/excavation/)
+
+*UI renders. The backdrops are drawn and are not game screenshots.*
+
+**Get it:** [Excavation in our shop](https://cedarscripts.gumroad.com/l/cdr-excavation), €22.99, one key per server, updates included. Questions before you buy: [Discord](https://discord.gg/N7MJxzhPAS).
+
+Get a permit from the museum, take your crew to a dig site, survey, dig and brush. Pull history out of the ground, then choose: sell it to the museum for money and reputation, or skip the paperwork and take it to the fence while the police get a tip-off.
+
+**Frameworks:** Qbox · QBCore · ESX (ESX needs ox_inventory) · **Languages:** English · Italiano · العربية (full RTL UI)
+**Requires:** ox_lib, oxmysql, ox_target, ox_inventory or qb-inventory · optional ps-dispatch / cd_dispatch / qs-dispatch
+
+## Features
+- 4 collections, 8 dig sites, 28 artifacts across 5 rarities: Fossils, Gold Rush 1849, Shipwreck Relics, The Lost Mediterranean Collection
+- Co-op crews of up to 4: invite by player ID; a bigger crew means better luck
+- 3x3 dig grid per site with 3 steps per cell: survey (signal strength), dig, brush (skill checks; every slip lowers the condition)
+- Museum: permits, tools, sales, reputation ranks (Volunteer → Curator) with discounts and better luck
+- Restoration lab: scrub the dirt off in a mini-game to raise condition
+- Catalogue: collect them all; it remembers your best condition per artifact
+- Black market: dig without a permit and sell to a fence that moves daily. Police get dispatch alerts
+- Server-authoritative: sessions, rolls, step order, timings, distances and payouts are all checked on the server
+- Open: `config.lua`, `data/collections.lua` (add your own collections/sites/artifacts), `bridge/`, `locales/`
+
+## Install
+1. `ensure cdr_excavation` after ox_lib, oxmysql, ox_target and your inventory. The SQL table is created automatically.
+2. Language: `setr ox:locale "en"` (or `it`, `ar`).
+3. Items: copy `images/*.png` to `ox_inventory/web/images/` and add to ox_inventory `data/items.lua`:
+```lua
+['cdr_artifact'] = { label = 'Artifact', weight = 500, stack = false, close = true },
+['cdr_shards'] = { label = 'Pottery Shards', weight = 50, stack = true, close = true },
+['cdr_probe'] = { label = 'Soil Probe', weight = 800, stack = false, close = true },
+['cdr_shovel'] = { label = 'Excavation Shovel', weight = 2000, stack = false, close = true },
+['cdr_brush'] = { label = 'Archaeology Brush', weight = 100, stack = false, close = true },
+```
+qb-inventory: copy `images/*.png` to `qb-inventory/html/images/` and add to `qb-core/shared/items.lua`:
+```lua
+cdr_artifact = { name = 'cdr_artifact', label = 'Artifact', weight = 500, type = 'item', image = 'cdr_artifact.png', unique = true, useable = false, shouldClose = true, description = 'An excavated artifact' },
+cdr_shards = { name = 'cdr_shards', label = 'Pottery Shards', weight = 50, type = 'item', image = 'cdr_shards.png', unique = false, useable = false, shouldClose = true, description = 'Broken pottery' },
+cdr_probe = { name = 'cdr_probe', label = 'Soil Probe', weight = 800, type = 'item', image = 'cdr_probe.png', unique = true, useable = false, shouldClose = true, description = 'Finds buried objects' },
+cdr_shovel = { name = 'cdr_shovel', label = 'Excavation Shovel', weight = 2000, type = 'item', image = 'cdr_shovel.png', unique = true, useable = false, shouldClose = true, description = 'For careful digging' },
+cdr_brush = { name = 'cdr_brush', label = 'Archaeology Brush', weight = 100, type = 'item', image = 'cdr_brush.png', unique = true, useable = false, shouldClose = true, description = 'Cleans finds' },
+```
+ESX: use ox_inventory (the default ESX inventory has no item metadata, which artifacts need).
+
+See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
+
+## Commands
+- `/excavation`: crew menu (invite, waypoint, leave, dig without a permit, catalogue)
+- `/cdr_sitecheck [n]`: admin, with `Config.Debug = true`: teleports to site *n* and prints ground/water info (use it when you add sites)
+
+## Changelog
+- **1.1.3**: police alerts in ps-dispatch now show code 10-31 and the description (before: 10-80 and only the title); `qs-dispatch` works; pottery shards that lie in several stacks can be sold on qb-inventory (before: nothing happened).
+- **1.1.2**: the dig now also ends when the last cell was an empty one; player names with special characters can no longer load pictures or turn into links in menus, dialogs and notifications, nor in the item tooltip of qb-inventory.
+- **1.0.1**: qb-inventory artifact metadata now saved with `SetPlayerData('items', …)` (current QBCore removed `SetInventory`); a cancelled survey/dig frees the cell at once for crew mates; a restoration closed with under 5 % cleaned is cancelled (no fee, artifact kept); vertical tolerance on cell distance checks.
+- **1.0.0**: first release.
+
+## Licence key
+The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_excavation` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
+
+## Italiano
+Sonda, scava e spennella, poi pulisci il reperto in laboratorio e completa il catalogo. Con squadre fino a 4 giocatori, museo e ricettatore. Per Qbox, QBCore ed ESX. Interfaccia in italiano. **[Provalo nel browser](https://z27mohammed.github.io/cedar-demos/excavation/it/)**
+
+## العربية
+<div dir="rtl">
+
+افحص واحفر ونظّف بالفرشاة، ثم رمّم اكتشافك في المختبر وأكمل الفهرس. فرق حتى 4 لاعبين، مع متحف ومشترٍ سري. لـ Qbox و QBCore و ESX. الواجهة بالعربية ومن اليمين إلى اليسار. **[جرّبه في متصفحك](https://z27mohammed.github.io/cedar-demos/excavation/ar/)**
+
+</div>
+
+## More from Cedar Scripts
+All demos: https://z27mohammed.github.io/cedar-demos/ · Free scripts: [cdr_hud](https://github.com/z27mohammed/cdr_hud), [cdr_deathscreen](https://github.com/z27mohammed/cdr_deathscreen), [cdr_busking](https://github.com/z27mohammed/cdr_busking), [cdr_loading](https://github.com/z27mohammed/cdr_loading), [cdr_fireworks](https://github.com/z27mohammed/cdr_fireworks)
+
+Text and pictures © Cedar Scripts. The code examples may be used freely in your own scripts.

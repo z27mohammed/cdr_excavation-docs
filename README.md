@@ -1,6 +1,6 @@
 # Excavation: FiveM archaeology and digging job for Qbox, QBCore and ESX
 
-> **This is the documentation of Excavation 1.1.4, a paid script. The script itself is not in this repository.**
+> **This is the documentation of Excavation 1.2.0, a paid script. The script itself is not in this repository.**
 
 **[▶ Dig and restore a find in your browser](https://z27mohammed.github.io/cedar-demos/excavation/)**, nothing to install, no account.
 
@@ -12,8 +12,10 @@
 
 Get a permit from the museum, take your crew to a dig site, survey, dig and brush. Pull history out of the ground, then choose: sell it to the museum for money and reputation, or skip the paperwork and take it to the fence while the police get a tip-off.
 
-**Frameworks:** Qbox · QBCore · ESX (ESX needs ox_inventory) · **Languages:** English · Italiano · العربية (full RTL UI)
+**Frameworks:** Qbox · QBCore · ESX (ESX needs ox_inventory) · **Languages:** English · Italiano · العربية (full RTL UI) · Deutsch · Français · Español · Português (Brasil) · Türkçe · Polski · Nederlands
 **Requires:** ox_lib, oxmysql, ox_target, ox_inventory or qb-inventory · optional ps-dispatch / cd_dispatch / qs-dispatch
+
+German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS).
 
 ## Features
 - 4 collections, 8 dig sites, 28 artifacts across 5 rarities: Fossils, Gold Rush 1849, Shipwreck Relics, The Lost Mediterranean Collection
@@ -27,8 +29,8 @@ Get a permit from the museum, take your crew to a dig site, survey, dig and brus
 - Open: `config.lua`, `data/collections.lua` (add your own collections/sites/artifacts), `bridge/`, `locales/`
 
 ## Install
-1. `ensure cdr_excavation` after ox_lib, oxmysql, ox_target and your inventory. The SQL table is created automatically.
-2. Language: `setr ox:locale "en"` (or `it`, `ar`).
+1. `ensure cdr_excavation` after ox_lib, oxmysql, ox_target and your inventory. The SQL table is created automatically. If you restart ox_target by hand, run `ensure cdr_excavation` afterwards (FXServer stops scripts that depend on it).
+2. Language: `setr ox:locale "en"` (or `it`, `ar`, `de`, `fr`, `es`, `pt-br`, `tr`, `pl`, `nl`).
 3. Items: copy `images/*.png` to `ox_inventory/web/images/` and add to ox_inventory `data/items.lua`:
 ```lua
 ['cdr_artifact'] = { label = 'Artifact', weight = 500, stack = false, close = true },
@@ -57,6 +59,9 @@ See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
 The server side starts and passes our self-tests on FiveM for GTAV Enhanced (server build 182) with Qbox. The part that runs on the player's PC has not been tried there yet. Qbox needs ox_inventory 2.48.3 or newer there.
 
 ## Changelog
+- **1.2.0**: Seven new languages: Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. Set them with `setr ox:locale`, for example `"de"` or `"pt-br"`. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS). Prices are written the way the language does it: $1.250 in Italian and German.
+  When the server did not answer once while digging, nobody could dig any more until the script was restarted. The player now gets a message and can go on. If the answer to a new dig gets lost, the dig still appears.
+  The scroll bar matches the panel.
 - **1.1.4**: FiveM for GTAV Enhanced gives the id of a player who left to the next one who joins. If somebody left while he was buying a tool or a permit, that next player could be charged for it. The script now checks who it is before it takes money.
   If the licence server never answers a request, the script now stops waiting after 15 seconds and asks again. Before, it waited without end and stayed idle.
 - **1.1.3**: police alerts in ps-dispatch now show code 10-31 and the description (before: 10-80 and only the title); `qs-dispatch` works; pottery shards that lie in several stacks can be sold on qb-inventory (before: nothing happened).

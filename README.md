@@ -1,6 +1,6 @@
 # Excavation: FiveM archaeology and digging job for Qbox, QBCore and ESX
 
-> **This is the documentation of Excavation 1.1.3, a paid script. The script itself is not in this repository.**
+> **This is the documentation of Excavation 1.1.4, a paid script. The script itself is not in this repository.**
 
 **[▶ Dig and restore a find in your browser](https://z27mohammed.github.io/cedar-demos/excavation/)**, nothing to install, no account.
 
@@ -53,7 +53,12 @@ See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
 - `/excavation`: crew menu (invite, waypoint, leave, dig without a permit, catalogue)
 - `/cdr_sitecheck [n]`: admin, with `Config.Debug = true`: teleports to site *n* and prints ground/water info (use it when you add sites)
 
+## FiveM for GTAV Enhanced
+The server side starts and passes our self-tests on FiveM for GTAV Enhanced (server build 182) with Qbox. The part that runs on the player's PC has not been tried there yet. Qbox needs ox_inventory 2.48.3 or newer there.
+
 ## Changelog
+- **1.1.4**: FiveM for GTAV Enhanced gives the id of a player who left to the next one who joins. If somebody left while he was buying a tool or a permit, that next player could be charged for it. The script now checks who it is before it takes money.
+  If the licence server never answers a request, the script now stops waiting after 15 seconds and asks again. Before, it waited without end and stayed idle.
 - **1.1.3**: police alerts in ps-dispatch now show code 10-31 and the description (before: 10-80 and only the title); `qs-dispatch` works; pottery shards that lie in several stacks can be sold on qb-inventory (before: nothing happened).
 - **1.1.2**: the dig now also ends when the last cell was an empty one; player names with special characters can no longer load pictures or turn into links in menus, dialogs and notifications, nor in the item tooltip of qb-inventory.
 - **1.0.1**: qb-inventory artifact metadata now saved with `SetPlayerData('items', …)` (current QBCore removed `SetInventory`); a cancelled survey/dig frees the cell at once for crew mates; a restoration closed with under 5 % cleaned is cancelled (no fee, artifact kept); vertical tolerance on cell distance checks.

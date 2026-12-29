@@ -10,6 +10,10 @@
 
 **Get it:** [Excavation in our shop](https://cedarscripts.gumroad.com/l/cdr-excavation), €22.99, one key per server, updates included. Questions before you buy: [Discord](https://discord.gg/N7MJxzhPAS).
 
+**In the game**, recorded by Keith on his server, Crown City RP (Qbox). The whole clip is on the [shop page](https://cedarscripts.gumroad.com/l/cdr-excavation).
+
+![A find has just come out of the ground](media/excavation-find.jpg)
+
 Get a permit from the museum, take your crew to a dig site, survey, dig and brush. Pull history out of the ground, then choose: sell it to the museum for money and reputation, or skip the paperwork and take it to the fence while the police get a tip-off.
 
 **Frameworks:** Qbox · QBCore · ESX (ESX needs ox_inventory) · **Languages:** English · Italiano · العربية (full RTL UI) · Deutsch · Français · Español · Português (Brasil) · Türkçe · Polski · Nederlands

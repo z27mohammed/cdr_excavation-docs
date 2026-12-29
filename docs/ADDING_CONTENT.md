@@ -21,6 +21,7 @@ sites = {
 - `rarity`: common · uncommon · rare · epic · legendary (values and rep in `Config.Rarity`).
 - `prop`: any GTA model name; it pops out of the ground for a moment when found. If the model doesn't exist on your game build, the pop-up is skipped (no error).
 - Add the name to every locale file: `"a_viking_helmet": "Viking Helmet"`.
+- Picture: `images/finds/viking_helmet.png` (128x128, transparent, name = `id`), then `refresh` and restart the script. Without one the general picture is shown.
 - Each collection should keep at least one artifact per rarity. If a rarity is missing, the first artifact of the collection is given instead.
 
 ## 3. Add a whole collection
@@ -35,7 +36,6 @@ vikings = {
 },
 ```
 Then add the key to `CollectionOrder` (catalogue/menu order) and these locale keys: `c_vikings`, `c_vikings_desc`.
-The restoration lab falls back to the Mediterranean vase artwork for custom collections.
 
 ## 4. Balance tips
 - Permit price vs. expected payout: a 9-cell site averages ~5.9 artifacts (35% of cells are empty). With default values the expected museum payout of a Fossils site is ~$800 (avg. artifact ~$165 × ~85% condition) for a $150 permit, plus shards and rep.

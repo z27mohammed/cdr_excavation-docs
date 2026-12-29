@@ -1,6 +1,6 @@
 # Excavation: FiveM archaeology and digging job for Qbox, QBCore and ESX
 
-> **This is the documentation of Excavation 1.2.0, a paid script. The script itself is not in this repository.**
+> **This is the documentation of Excavation 1.3.0, a paid script. The script itself is not in this repository.**
 
 **[▶ Dig and restore a find in your browser](https://z27mohammed.github.io/cedar-demos/excavation/)**, nothing to install, no account.
 
@@ -14,6 +14,8 @@
 
 ![A find has just come out of the ground](media/excavation-find.jpg)
 
+![All 28 finds, each with its own picture](media/excavation-finds.jpg)
+
 Get a permit from the museum, take your crew to a dig site, survey, dig and brush. Pull history out of the ground, then choose: sell it to the museum for money and reputation, or skip the paperwork and take it to the fence while the police get a tip-off.
 
 **Frameworks:** Qbox · QBCore · ESX (ESX needs ox_inventory) · **Languages:** English · Italiano · العربية (full RTL UI) · Deutsch · Français · Español · Português (Brasil) · Türkçe · Polski · Nederlands
@@ -26,6 +28,7 @@ German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new
 - Co-op crews of up to 4: invite by player ID; a bigger crew means better luck
 - 3x3 dig grid per site with 3 steps per cell: survey (signal strength), dig, brush (skill checks; every slip lowers the condition)
 - Museum: permits, tools, sales, reputation ranks (Volunteer → Curator) with discounts and better luck
+- Every find has its own picture: in the catalogue, in the restoration lab and, with ox_inventory, in the inventory
 - Restoration lab: scrub the dirt off in a mini-game to raise condition
 - Catalogue: collect them all; it remembers your best condition per artifact
 - Black market: dig without a permit and sell to a fence that moves daily. Police get dispatch alerts
@@ -43,6 +46,8 @@ German, French, Spanish, Brazilian Portuguese, Turkish, Polish and Dutch are new
 ['cdr_shovel'] = { label = 'Excavation Shovel', weight = 2000, stack = false, close = true },
 ['cdr_brush'] = { label = 'Archaeology Brush', weight = 100, stack = false, close = true },
 ```
+The pictures of the single finds stay in `images/finds/`, ox_inventory loads them from there.
+
 qb-inventory: copy `images/*.png` to `qb-inventory/html/images/` and add to `qb-core/shared/items.lua`:
 ```lua
 cdr_artifact = { name = 'cdr_artifact', label = 'Artifact', weight = 500, type = 'item', image = 'cdr_artifact.png', unique = true, useable = false, shouldClose = true, description = 'An excavated artifact' },
@@ -51,6 +56,8 @@ cdr_probe = { name = 'cdr_probe', label = 'Soil Probe', weight = 800, type = 'it
 cdr_shovel = { name = 'cdr_shovel', label = 'Excavation Shovel', weight = 2000, type = 'item', image = 'cdr_shovel.png', unique = true, useable = false, shouldClose = true, description = 'For careful digging' },
 cdr_brush = { name = 'cdr_brush', label = 'Archaeology Brush', weight = 100, type = 'item', image = 'cdr_brush.png', unique = true, useable = false, shouldClose = true, description = 'Cleans finds' },
 ```
+qb-inventory has one picture per item type, so all finds share the general picture in the inventory there.
+
 ESX: use ox_inventory (the default ESX inventory has no item metadata, which artifacts need).
 
 See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
@@ -63,6 +70,9 @@ See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
 The server side starts and passes our self-tests on FiveM for GTAV Enhanced (server build 182) with Qbox. The part that runs on the player's PC has not been tried there yet. Qbox needs ox_inventory 2.48.3 or newer there.
 
 ## Changelog
+- **1.3.0**: Every find has its own picture: 28 drawings, shown in the catalogue, in the restoration lab and, with ox_inventory, in the inventory. There is nothing to copy. Finds you have not dug up yet appear in the catalogue as a dark shape.
+  Finds from before the update get their picture when the player opens the museum menu or the catalogue. With qb-inventory the general picture stays in the inventory.
+  Pictures for your own finds: see `docs/ADDING_CONTENT.md`.
 - **1.2.0**: Seven new languages: Deutsch, Français, Español, Português (Brasil), Türkçe, Polski, Nederlands. Set them with `setr ox:locale`, for example `"de"` or `"pt-br"`. Better wording? Tell us on [Discord](https://discord.gg/N7MJxzhPAS). Prices are written the way the language does it: $1.250 in Italian and German.
   When the server did not answer once while digging, nobody could dig any more until the script was restarted. The player now gets a message and can go on. If the answer to a new dig gets lost, the dig still appears.
   The scroll bar matches the panel.
@@ -87,6 +97,6 @@ Sonda, scava e spennella, poi pulisci il reperto in laboratorio e completa il ca
 </div>
 
 ## More from Cedar Scripts
-All demos: https://z27mohammed.github.io/cedar-demos/ · Free scripts: [cdr_hud](https://github.com/z27mohammed/cdr_hud), [cdr_deathscreen](https://github.com/z27mohammed/cdr_deathscreen), [cdr_busking](https://github.com/z27mohammed/cdr_busking), [cdr_loading](https://github.com/z27mohammed/cdr_loading), [cdr_fireworks](https://github.com/z27mohammed/cdr_fireworks)
+All demos: https://z27mohammed.github.io/cedar-demos/ · Free scripts: [cdr_hud](https://github.com/z27mohammed/cdr_hud), [cdr_deathscreen](https://github.com/z27mohammed/cdr_deathscreen), [cdr_busking](https://github.com/z27mohammed/cdr_busking), [cdr_loading](https://github.com/z27mohammed/cdr_loading), [cdr_fireworks](https://github.com/z27mohammed/cdr_fireworks), [cdr_skyline](https://github.com/z27mohammed/cdr_skyline), [cdr_pocket](https://github.com/z27mohammed/cdr_pocket)
 
 Text and pictures © Cedar Scripts. The code examples may be used freely in your own scripts.

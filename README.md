@@ -1,6 +1,6 @@
 # Excavation: FiveM archaeology and digging job for Qbox, QBCore and ESX
 
-> **This is the documentation of Excavation 1.3.0, a paid script. The script itself is not in this repository.**
+> **This is the documentation of Excavation 1.3.1, a paid script. The script itself is not in this repository.**
 
 **[▶ Dig and restore a find in your browser](https://z27mohammed.github.io/cedar-demos/excavation/)**, nothing to install, no account.
 
@@ -70,6 +70,7 @@ See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
 The server side starts and passes our self-tests on FiveM for GTAV Enhanced (server build 182) with Qbox. The part that runs on the player's PC has not been tried there yet. Qbox needs ox_inventory 2.48.3 or newer there.
 
 ## Changelog
+- **1.3.1**: The licence check finds our server also after it has moved. Please update before 13 January 2027: older versions cannot confirm a key after that. Nothing else has changed, your key and your `config.lua` stay the same.
 - **1.3.0**: Every find has its own picture: 28 drawings, shown in the catalogue, in the restoration lab and, with ox_inventory, in the inventory. There is nothing to copy. Finds you have not dug up yet appear in the catalogue as a dark shape.
   Finds from before the update get their picture when the player opens the museum menu or the catalogue. With qb-inventory the general picture stays in the inventory.
   Pictures for your own finds: see `docs/ADDING_CONTENT.md`.
@@ -84,7 +85,7 @@ The server side starts and passes our self-tests on FiveM for GTAV Enhanced (ser
 - **1.0.0**: first release.
 
 ## Licence key
-The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_excavation` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
+The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_excavation` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. The script reads the current address of our licence server from a small file on GitHub (`raw.githubusercontent.com`, or `z27mohammed.github.io` if that fails), so GitHub sees the IP address of your game server, but never your key. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
 
 ## Italiano
 Sonda, scava e spennella, poi pulisci il reperto in laboratorio e completa il catalogo. Con squadre fino a 4 giocatori, museo e ricettatore. Per Qbox, QBCore ed ESX. Interfaccia in italiano. **[Provalo nel browser](https://z27mohammed.github.io/cedar-demos/excavation/it/)**

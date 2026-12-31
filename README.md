@@ -8,9 +8,9 @@
 
 *UI renders. The backdrops are drawn and are not game screenshots.*
 
-**Get it:** [Excavation in our shop](https://cedarscripts.gumroad.com/l/cdr-excavation), €22.99, one key per server, updates included. Questions before you buy: [Discord](https://discord.gg/N7MJxzhPAS).
+**Get it:** [Excavation on Tebex](https://cedar-scripts.tebex.store/package/7851294), €22.99 plus VAT, updates included. You download it from your own Cfx.re account, no licence key is needed. Questions before you buy: [Discord](https://discord.gg/N7MJxzhPAS).
 
-**In the game**, recorded by Keith on his server, Crown City RP (Qbox). The whole clip is on the [shop page](https://cedarscripts.gumroad.com/l/cdr-excavation).
+**In the game**, recorded by Keith on his server, Crown City RP (Qbox). The whole clip is [here](https://z27mohammed.github.io/cedar-clips/#excavation).
 
 ![A find has just come out of the ground](media/excavation-find.jpg)
 
@@ -70,7 +70,6 @@ See `docs/ADDING_CONTENT.md` to add collections, sites and artifacts.
 The server side starts and passes our self-tests on FiveM for GTAV Enhanced (server build 182) with Qbox. The part that runs on the player's PC has not been tried there yet. Qbox needs ox_inventory 2.48.3 or newer there.
 
 ## Changelog
-- **1.3.1**: The licence check finds our server also after it has moved. Please update before 13 January 2027: older versions cannot confirm a key after that. Nothing else has changed, your key and your `config.lua` stay the same.
 - **1.3.0**: Every find has its own picture: 28 drawings, shown in the catalogue, in the restoration lab and, with ox_inventory, in the inventory. There is nothing to copy. Finds you have not dug up yet appear in the catalogue as a dark shape.
   Finds from before the update get their picture when the player opens the museum menu or the catalogue. With qb-inventory the general picture stays in the inventory.
   Pictures for your own finds: see `docs/ADDING_CONTENT.md`.
@@ -78,14 +77,12 @@ The server side starts and passes our self-tests on FiveM for GTAV Enhanced (ser
   When the server did not answer once while digging, nobody could dig any more until the script was restarted. The player now gets a message and can go on. If the answer to a new dig gets lost, the dig still appears.
   The scroll bar matches the panel.
 - **1.1.4**: FiveM for GTAV Enhanced gives the id of a player who left to the next one who joins. If somebody left while he was buying a tool or a permit, that next player could be charged for it. The script now checks who it is before it takes money.
-  If the licence server never answers a request, the script now stops waiting after 15 seconds and asks again. Before, it waited without end and stayed idle.
 - **1.1.3**: police alerts in ps-dispatch now show code 10-31 and the description (before: 10-80 and only the title); `qs-dispatch` works; pottery shards that lie in several stacks can be sold on qb-inventory (before: nothing happened).
 - **1.1.2**: the dig now also ends when the last cell was an empty one; player names with special characters can no longer load pictures or turn into links in menus, dialogs and notifications, nor in the item tooltip of qb-inventory.
 - **1.0.1**: qb-inventory artifact metadata now saved with `SetPlayerData('items', …)` (current QBCore removed `SetInventory`); a cancelled survey/dig frees the cell at once for crew mates; a restoration closed with under 5 % cleaned is cancelled (no fee, artifact kept); vertical tolerance on cell distance checks.
 - **1.0.0**: first release.
 
-## Licence key
-The licence key comes with your purchase. Put `set cdr_license_key "KEY"` in your server.cfg **before** `ensure cdr_excavation` (use `set`, not `setr`). One key per server. If you run several of our scripts you can use one key per resource with `set cdr_license_key_<resource> "KEY"`. The script validates the key online when it starts; without a valid key it prints a message and stops. If our licence server cannot be reached, a key that was confirmed on your server in the last 14 days keeps working. The server needs outbound HTTPS. The script reads the current address of our licence server from a small file on GitHub (`raw.githubusercontent.com`, or `z27mohammed.github.io` if that fails), so GitHub sees the IP address of your game server, but never your key. Problems: https://discord.gg/N7MJxzhPAS (terms: LICENSE.txt in the download).
+
 
 ## Italiano
 Sonda, scava e spennella, poi pulisci il reperto in laboratorio e completa il catalogo. Con squadre fino a 4 giocatori, museo e ricettatore. Per Qbox, QBCore ed ESX. Interfaccia in italiano. **[Provalo nel browser](https://z27mohammed.github.io/cedar-demos/excavation/it/)**

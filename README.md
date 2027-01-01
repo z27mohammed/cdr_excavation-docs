@@ -10,6 +10,8 @@
 
 **Get it:** [Excavation on Tebex](https://cedar-scripts.tebex.store/package/7851294), €22.99 plus VAT, updates included. You download it from your own Cfx.re account, no licence key is needed. Questions before you buy: [Discord](https://discord.gg/N7MJxzhPAS).
 
+**[Watch the film on YouTube](https://youtu.be/oGSPEJMH6-c)**: the real interface on 3D renders.
+
 **In the game**, recorded by Keith on his server, Crown City RP (Qbox). The whole clip is [here](https://z27mohammed.github.io/cedar-clips/#excavation).
 
 ![A find has just come out of the ground](media/excavation-find.jpg)
